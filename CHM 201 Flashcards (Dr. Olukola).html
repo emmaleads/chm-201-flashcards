@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>CHM 201 Flashcards</title>
+<meta name="claude:search" content="Flip-card study flashcards for CHM 201 Atomic Theory and Molecular Orbital Theory. Each card shows a question on the front and the answer on the back. Covers subatomic particles, quantum theory, Bohr model, quantum numbers, molecular orbitals and Slater's rules, with module filters and shuffle.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#eef1f4;--ink:#14202b;--mute:#5a6b7a;--front:#ffffff;--line:#cfd8df;--back:#0f3d3e;--backink:#eaf6f4;--acc:#1f7a8c;--btn:#ffffff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f161d;--ink:#e6edf3;--mute:#93a4b3;--front:#1a2530;--line:#2b3946;--back:#0c3436;--backink:#e6f5f2;--acc:#5bb8c9;--btn:#1a2530}}
+:root[data-theme="dark"]{--bg:#0f161d;--ink:#e6edf3;--mute:#93a4b3;--front:#1a2530;--line:#2b3946;--back:#0c3436;--backink:#e6f5f2;--acc:#5bb8c9;--btn:#1a2530}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*:before,*:after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:680px;margin:0 auto;padding:20px 16px 32px}
+h1{font-size:1.35rem;margin:0 0 2px}
+.sub{color:var(--mute);margin:0 0 16px;font-size:.92rem}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+button{font:inherit;color:var(--ink);background:var(--btn);border:1px solid var(--line);border-radius:8px;padding:8px 14px;cursor:pointer}
+button:focus-visible,.card:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.tabs button[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:#fff}
+.card{display:block;width:100%;padding:0;border:0;background:none;perspective:1200px;text-align:left;cursor:pointer}
+.inner{display:grid;transform-style:preserve-3d;transition:transform .45s}
+.card.on .inner{transform:rotateY(180deg)}
+.face{grid-area:1/1;min-height:320px;padding:24px 22px;border-radius:14px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;justify-content:space-between;font-family:Charter,"Iowan Old Style",Georgia,serif;font-size:1.2rem;line-height:1.5}
+.front{background:var(--front);border:1px solid var(--line)}
+.back{background:var(--back);color:var(--backink);transform:rotateY(180deg)}
+.tag{font:.82rem system-ui,sans-serif;color:var(--mute)}
+.back .tag{color:#9fd3cc}
+.txt{margin:auto 0;padding:12px 0}
+.row{display:flex;gap:8px;align-items:center;margin-top:14px}
+.row .grow{flex:1;text-align:center;color:var(--mute);font-size:.92rem}
+@media (max-width:480px){.face{font-size:1.08rem;padding:20px 16px;min-height:340px}}
+@media (prefers-reduced-motion:reduce){.inner{transition:none}}
+</style>
+</head>
+<body>
+<main>
+<h1>CHM 201 Flashcards</h1>
+<p class="sub">Tap the card to flip it. Use the arrow keys to move and the space bar to flip.</p>
+<div class="tabs" id="tabs"></div>
+<button class="card" id="card" aria-label="Flashcard. Activate to flip."><div class="inner"><div class="face front"><span class="tag">Question</span><div class="txt" id="q"></div><span class="tag">Tap to see the answer</span></div><div class="face back"><span class="tag">Answer</span><div class="txt" id="a"></div><span class="tag">Tap to go back</span></div></div></button>
+<div class="row"><button id="prev">Previous</button><span class="grow" id="cnt"></span><button id="next">Next</button></div>
+<div class="row"><button id="shuf">Shuffle</button><button id="rst">Reset order</button></div>
+</main>
+<script>
+var M=[["Module 1",[
+["Who discovered the electron, and how?","J.J. Thomson, 1897. Cathode rays bent toward the + plate in electric and magnetic fields, so they are negative particles, the same for any cathode or gas."],
+["How did Thomson find the electron’s velocity?","He balanced the electric and magnetic forces so the beam went undeflected: eE = evB, so v = E/B."],
+["Formula and value of e/m?","e/m = E/(B²r) = 1.7588 × 10¹¹ C/kg."],
+["Why was e/m about 1,836 times larger than for H⁺?","The electron’s mass is about 1/1836 of a hydrogen atom’s."],
+["What did Millikan’s oil drop experiment show?","Every droplet’s charge was a whole multiple of e = 1.602 × 10⁻¹⁹ C, so charge is quantized."],
+["Millikan’s force balance?","Field on, drop held still: qE = mg, so q = mg/E. Field off: terminal velocity and Stokes’ law (F = 6πηrv) give radius and mass."],
+["How is the electron’s mass obtained?","mₑ = e ÷ (e/m) = 1.602 × 10⁻¹⁹ ÷ 1.7588 × 10¹¹ = 9.109 × 10⁻³¹ kg."],
+["Identify α, β and γ radiation.","α: helium nuclei (+2, heavy). β: fast electrons. γ: uncharged high-energy radiation."],
+["Who discovered radioactivity, and who isolated Po and Ra?","Becquerel (1896, uranium salts); Marie and Pierre Curie (1898, polonium and radium)."],
+["What was the Plum Pudding model?","Thomson, 1904: a uniform sphere of positive charge with electrons embedded like raisins."],
+["Three results of the gold foil experiment?","Over 99.9% of α particles went straight through; a few deflected slightly; about 1 in 20,000 scattered back by more than 90°."],
+["What did Rutherford conclude (1911)?","The atom is mostly empty, with a tiny, dense, positive nucleus (~10⁻¹⁵ m, against ~10⁻¹⁰ m for the atom) holding nearly all the mass."],
+["How was the proton discovered?","Rutherford, 1919: ¹⁴N + ⁴He → ¹⁷O + ¹H. He named the hydrogen nucleus the proton in 1920."],
+["How was the neutron discovered?","Chadwick, 1932: ⁹Be + ⁴He → ¹²C + ¹n. Neutral radiation knocked protons out of paraffin; its mass is slightly above the proton’s."],
+["State Moseley’s Law.","√ν = a(Z − b): the square root of the X-ray frequency is proportional to atomic number (b ≈ 1 for Kα)."],
+["Why was Moseley’s Law important?","It showed Z, not atomic mass, defines an element, fixed the Ar/K and Te/I order and predicted elements 43, 61, 72 and 75."],
+["Why is the nuclear atom unstable in classical theory?","An orbiting electron accelerates, so Maxwell’s theory says it radiates energy and spirals into the nucleus in about 10⁻¹¹ s. Real atoms are stable."],
+["List the five failures of classical theory.","Atomic stability; line spectra; blackbody radiation (ultraviolet catastrophe); the photoelectric effect; low-temperature heat capacity."],
+["What did classical theory predict for the photoelectric effect, and what was seen?","It predicted delayed emission for any light and faster electrons from brighter light. Seen: a threshold frequency, instant emission, and kinetic energy set by frequency, not intensity."]
+]],["Module 2",[
+["Wien’s displacement law?","λmax·T = 2.898 × 10⁻³ m·K. Hotter objects peak at shorter wavelengths. It locates the peak but not the shape of the curve."],
+["Wien’s distribution law: where does it work?","It fits short wavelengths well and underestimates at long wavelengths."],
+["Rayleigh–Jeans law: where does it work?","B = 2ckT/λ⁴. It fits long wavelengths and diverges at short wavelengths."],
+["What is the ultraviolet catastrophe?","The Rayleigh–Jeans prediction that intensity grows without limit as λ → 0, giving infinite total energy. Experiment shows the intensity peaks, then falls to zero."],
+["Planck’s quantum hypothesis?","Wall oscillators absorb or emit energy only in quanta E = hν, so Eₙ = nhν, with h = 6.626 × 10⁻³⁴ J·s."],
+["How does Planck’s law contain the earlier laws?","Long wavelength limit gives Rayleigh–Jeans; short wavelength limit gives Wien’s distribution; setting dB/dλ = 0 gives Wien’s displacement law."],
+["What did Planck quantize, and what did Einstein add?","Planck quantized the energy exchanged by wall oscillators. Einstein (1905) treated light itself as quanta (photons)."],
+["Einstein’s photoelectric equation?","Kmax = hν − Φ, with work function Φ = hν₀ (ν₀ = threshold frequency)."],
+["What do frequency and intensity control in the photoelectric effect?","Frequency sets the maximum kinetic energy and whether emission happens at all. Intensity sets only the number of electrons ejected (above ν₀)."],
+["Bohr’s first postulate?","Electrons move in permitted circular orbits (stationary states) without radiating energy."],
+["Bohr’s second postulate?","A jump between orbits absorbs or emits a photon: ΔE = E(final) − E(initial) = hν."],
+["Bohr’s third postulate?","Angular momentum is quantized: L = mvr = nh/2π, with n = 1, 2, 3…"],
+["Write the Rydberg formula.","1/λ = R(1/n₁² − 1/n₂²), with n₂ > n₁."],
+["Value of the Rydberg constant?","R∞ = 1.097373 × 10⁷ m⁻¹ (109,737 cm⁻¹). Bohr derived R = me⁴/(8ε₀²h³c)."],
+["Bohr energy levels for hydrogen-like species?","Eₙ = −13.6 Z²/n² eV. Hydrogen’s ground state is −13.6 eV, which is also its ionization energy."],
+["Name the hydrogen series with n₁ and region.","Lyman n₁ = 1 (UV); Balmer n₁ = 2 (visible); Paschen n₁ = 3, Brackett n₁ = 4, Pfund n₁ = 5 (all infrared)."],
+["In the Rydberg formula, what do n₁ and n₂ do?","n₁ (lower level) fixes the series; n₂ (higher level) picks the line within it."],
+["Give four successes of Bohr’s theory.","Atomic stability; the hydrogen line spectrum and Rydberg formula; hydrogen radii and energies (13.6 eV); spectra of one-electron ions such as He⁺ (energy ∝ Z²)."],
+["Give four limitations of Bohr’s theory.","Fails for many-electron atoms; cannot explain intensities, fine structure, Zeeman and Stark effects or spin; conflicts with the uncertainty principle (and with l = 0 for the hydrogen ground state); cannot explain bonding."],
+["de Broglie’s relation?","λ = h/mv = h/p. Moving particles have wave properties."],
+["Who confirmed electron waves, and how?","Davisson and Germer, 1927: electron diffraction by a nickel crystal."],
+["State Heisenberg’s uncertainty principle.","Δx·Δp ≥ ħ/2, with ħ = h/2π. Position and momentum cannot both be known exactly; this is a property of nature, not of instruments."],
+["Why is the uncertainty principle unnoticeable for a baseball?","The mass is large, so the minimum velocity uncertainty is tiny (about 10⁻³¹ m/s for a 0.145 kg ball located to 1 mm)."],
+["What does the Schrödinger equation say?","Ĥψ = Eψ: an energy balance (kinetic plus potential) written for a wave, solved for ψ and the allowed energies E."],
+["What does the wavefunction mean physically?","ψ itself has no direct meaning; its square (ψ²) is the probability density of finding the electron at a point. Orbitals replace Bohr orbits."],
+["Why is energy quantized in the quantum model?","Like a guitar string fixed at both ends, only wavefunctions that meet the boundary conditions (finite, single-valued, zero far away) are allowed, so only certain energies work."],
+["Where does the spin quantum number come from?","It is not a solution of the Schrödinger equation. Uhlenbeck and Goudsmit introduced it (1925); Dirac showed it follows from relativistic quantum mechanics (1928)."],
+["Principal quantum number n?","Values 1, 2, 3…; sets the shell, size and main energy. A shell holds at most 2n² electrons."],
+["Azimuthal quantum number l?","Values 0 to n − 1; sets the subshell and shape: 0 = s (spherical), 1 = p (dumbbell), 2 = d (cloverleaf), 3 = f."],
+["Magnetic quantum number mₗ?","Values −l to +l (2l + 1 values); sets orbital orientation. p has 3 orbitals, d has 5, f has 7."],
+["Spin quantum number mₛ?","+½ or −½; the electron’s intrinsic spin (not a literal rotating ball)."]
+]],["Module 3",[
+["Aufbau principle?","Electrons fill orbitals in order of increasing energy (1s, 2s, 2p, 3s, 3p, 4s, 3d…), following the n + l rule."],
+["Pauli exclusion principle?","No two electrons in an atom share all four quantum numbers, so an orbital holds at most two electrons with opposite spins."],
+["Hund’s rule?","Degenerate orbitals are filled singly with parallel spins before any pairing."],
+["Configurations of Cr and Cu?","Cr: [Ar]4s¹3d⁵ (half-filled d). Cu: [Ar]4s¹3d¹⁰ (filled d). Not 4s²3d⁴ or 4s²3d⁹."],
+["Configurations of Mo and Ag?","Mo: [Kr]5s¹4d⁵. Ag: [Kr]5s¹4d¹⁰."],
+["Why do these anomalies occur?","Half-filled (d⁵, f⁷) and filled (d¹⁰, f¹⁴) subshells gain extra stability from symmetric charge distribution and maximized exchange energy."],
+["What is the LCAO approximation?","Molecular orbitals are formed as linear combinations of atomic orbitals; two atomic orbitals always give two molecular orbitals."],
+["Bonding versus antibonding MO?","Bonding: Ψ₊ = ψA + ψB, in phase, density builds between nuclei, energy lowered. Antibonding: Ψ₋ = ψA − ψB, a node between nuclei, energy raised; marked with * (σ*, π*)."],
+["σ versus π orbitals?","σ: symmetric about the bond axis (head-on overlap). π: a nodal plane containing the bond axis (sideways p overlap)."],
+["Bond order formula?","½(N_b − N_a): electrons in bonding minus electrons in antibonding MOs."],
+["What does bond order tell you?","Above 0, the species should exist; 0 or less, no stable bond. Higher bond order means a stronger, shorter bond."],
+["Why does H₂ exist but He₂ does not?","H₂ is (σ₁s)², bond order 1. He₂ is (σ₁s)²(σ*₁s)², bond order 0."],
+["Why does He₂⁺ exist?","(σ₁s)²(σ*₁s)¹ gives bond order 0.5, so a weak bond is predicted."],
+["What is s–p mixing?","Interaction of the 2s and 2p_z-derived orbitals. It is strong when the 2s–2p gap is small (Li to N) and negligible when large (O to Ne)."],
+["MO energy order for Li₂ to N₂?","σ₂s < σ*₂s < (π₂pₓ = π₂p_y) < σ₂p_z < (π*₂pₓ = π*₂p_y) < σ*₂p_z. The σ₂p_z orbital sits above the π₂p pair."],
+["MO energy order for O₂ to Ne₂?","σ₂s < σ*₂s < σ₂p_z < (π₂pₓ = π₂p_y) < (π*₂pₓ = π*₂p_y) < σ*₂p_z. The σ₂p_z orbital sits below the π₂p pair."],
+["Valence configuration of O₂, and why is it paramagnetic?","(σ₂s)²(σ*₂s)²(σ₂p_z)²(π₂pₓ)²(π₂p_y)²(π*₂pₓ)¹(π*₂p_y)¹. The last two electrons sit singly in the two degenerate orbitals π*₂pₓ and π*₂p_y: 2 unpaired electrons, bond order 2."],
+["Define paramagnetic and diamagnetic.","Paramagnetic: one or more unpaired electrons, attracted into a magnetic field. Diamagnetic: all electrons paired, weakly repelled."],
+["In a heteronuclear diatomic, how do the MOs look?","The more electronegative atom’s orbitals lie lower. The bonding MO resembles them (electrons drawn to that atom); the antibonding MO resembles the less electronegative atom’s orbitals."],
+["CO: electrons, ordering, bond order?","10 valence electrons, isoelectronic with N₂, Case 1 ordering, bond order 3, diamagnetic. The HOMO is σ₂p_z, with its lobe mainly on C."],
+["NO: bond order and magnetism?","11 valence electrons; the extra electron enters a π*₂p orbital. Bond order (8 − 3)/2 = 2.5; paramagnetic."],
+["HF: what overlaps, and what is the bond order?","Only H 1s and F 2p_z overlap. F 2s, 2pₓ and 2p_y stay nonbonding. 8 valence electrons, bond order 1."],
+["N₂⁺: bond order and magnetism?","9 valence electrons: (σ₂s)²(σ*₂s)²(π₂pₓ)²(π₂p_y)²(σ₂p_z)¹. Bond order 2.5; paramagnetic. The bond is weaker and longer than in N₂."],
+["Define shielding and Z*.","Inner and other electrons reduce the nuclear attraction an electron feels. Z* = Z − σ, where σ is the screening constant."],
+["What affects shielding?","Inner-shell electrons shield almost completely; same-shell electrons only partly. Penetration is s > p > d > f, so diffuse d and f electrons shield poorly."],
+["Slater grouping order?","(1s)(2s,2p)(3s,3p)(3d)(4s,4p)(4d)(4f)(5s,5p)."],
+["Slater’s rules for an (ns,np) electron?","Same group 0.35 each (1s: 0.30); (n−1) shell 0.85 each; (n−2) and lower 1.00 each; higher groups 0."],
+["Slater’s rules for an (nd) or (nf) electron?","Same group 0.35 each; every electron in all groups to the left 1.00; higher groups 0."],
+["Z* trend across a period?","Z* rises because same-shell electrons shield poorly (0.35). Radius shrinks; ionization energy and electronegativity increase."],
+["Z* trend down a group?","Roughly constant, since each new inner shell shields almost fully. Radius grows and ionization energy falls."],
+["What causes the d-block and lanthanide contractions?","Poor shielding by d and f electrons gives smaller-than-expected radii."],
+["Z* for a 3p electron in P and a 4s electron in Zn?","P 3p: σ = 10.20, Z* = 4.80. Zn 4s: σ = 25.65, Z* = 4.35."],
+["What do σ₂p and π₂p stand for in MO diagrams?","σ₂p is σ₂p_z: head-on overlap of the 2p_z orbitals along the bond axis (z), 1 orbital, 2 electrons. π₂p is the degenerate pair π₂pₓ and π₂p_y: sideways overlap of 2pₓ and 2p_y, 2 orbitals, 4 electrons. The same applies to π*₂p and σ*₂p_z."],
+["Why are the 1s orbitals left out of MO diagrams?","The 1s electrons sit very close to each nucleus and far below the valence orbitals, so the 1s orbitals barely overlap. σ₁s and σ*₁s are both filled, so their effects cancel and add nothing to the bond order. Only valence (2s and 2p) electrons are counted."]
+]]];
+var f=0,deck=[],i=0,$=function(x){return document.getElementById(x)};
+function all(){return M.reduce(function(s,m){return s.concat(m[1])},[])}
+function show(){$("card").classList.remove("on");$("q").textContent=deck[i][0];$("a").textContent=deck[i][1];$("cnt").textContent=(i+1)+" of "+deck.length}
+function build(){deck=f?M[f-1][1].slice():all();i=0;show();[].forEach.call($("tabs").children,function(b,k){b.setAttribute("aria-pressed",k==f)})}
+["All cards"].concat(M.map(function(m){return m[0]})).forEach(function(n,k){var b=document.createElement("button");b.textContent=n;b.onclick=function(){f=k;build()};$("tabs").appendChild(b)});
+function go(d){i=(i+d+deck.length)%deck.length;show()}
+$("card").onclick=function(){this.classList.toggle("on")};
+$("next").onclick=function(){go(1)};$("prev").onclick=function(){go(-1)};
+$("rst").onclick=build;
+$("shuf").onclick=function(){for(var j=deck.length-1;j>0;j--){var r=Math.floor(Math.random()*(j+1)),t=deck[j];deck[j]=deck[r];deck[r]=t}i=0;show()};
+document.onkeydown=function(e){if(e.key=="ArrowRight")go(1);else if(e.key=="ArrowLeft")go(-1)};
+build();
+</script>
+</body>
+</html>
